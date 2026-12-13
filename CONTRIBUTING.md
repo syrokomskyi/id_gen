@@ -91,8 +91,8 @@ Examples of such types:
 If you introduce a **breaking change** the conventional commit type MUST end with an exclamation
 mark (e.g. `feat!: Remove the argument from ZipLoader.getFile()`).
 
-[GitHub issue]: https://github.com/signmotion/id_gen/issues/new
-[GitHub issues]: https://github.com/signmotion/id_gen/issues
-[PRs]: https://github.com/signmotion/id_gen/pulls
+[GitHub issue]: https://github.com/syrokomskyi/id_gen/issues/new
+[GitHub issues]: https://github.com/syrokomskyi/id_gen/issues
+[PRs]: https://github.com/syrokomskyi/id_gen/pulls
 [fork guide]: https://guides.github.com/activities/forking/#fork
 [conventional commit]: https://conventionalcommits.org

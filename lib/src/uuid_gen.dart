@@ -16,7 +16,7 @@ class UuidV4Gen extends IdGenBase<String> {
 
   List<int>? get random => null;
 
-  RNG get rng => CryptoRNG();
+  RNG get rng => const CryptoRNG();
 
   @override
   String get([dynamic source]) => next;

@@ -1,7 +1,15 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/id_gen/master/images/warpgogol-mark.png) open engineering
 
-Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers, and incremental or decremental transit integers.
+Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, process-local monotonic time integers, and incremental or decremental transit integers.
 
+
+API fingerprint:
+
+```dart
+final uuid = genUuid;
+final slug = HumanIdGen(options: HumanIdGenOptions(lowerCase: true)).get('Тема статті');
+final timeId = genTimeId;
+```
 
 [![Pub version](https://img.shields.io/pub/v/id_gen.svg)](https://pub.dev/packages/id_gen)
 [![CI](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml)
@@ -11,17 +19,29 @@ Generators for identifiers in Dart: random UUIDs, human-readable slugs translite
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `id_gen` to this project. Use `package:id_gen/id_gen.dart` and `package:id_gen/id_gen_helpers.dart` and the package's generators instead of handwritten identifier glue. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `id_gen` to this project.
+
+Inspect the installed package version and public API. Use `package:id_gen/id_gen.dart` and `package:id_gen/id_gen_helpers.dart` and the package's generators instead of handwritten identifier glue while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Generate human-readable slugs from article titles:**
 
-> Generate URL slugs from Cyrillic article titles in a Dart application with `id_gen`. Transliterate each title with `HumanIdGen` using lowercase options, print the original titles next to their slugs, and make any required project changes.
+```text
+Generate URL slugs from Cyrillic article titles in a Dart application with `id_gen`.
+
+Transliterate each title with `HumanIdGen` using lowercase options and print the original titles next to their slugs.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -35,6 +55,7 @@ Import it:
 
 ```dart
 import 'package:id_gen/id_gen.dart';
+import 'package:id_gen/id_gen_helpers.dart';
 ```
 
 Generate a random UUID and a human-readable slug:
@@ -149,7 +170,7 @@ aerwyna
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The package is pure Dart and runs wherever the Dart SDK runs.
 
@@ -160,6 +181,8 @@ Transliteration tables cover Belarusian, Russian, and Ukrainian Cyrillic; other 
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/id_gen/tree/master/test).
 
@@ -178,10 +201,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/id_gen/master/images/warpgogol-mark.png) open engineering

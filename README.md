@@ -1,80 +1,124 @@
-# ID Generators
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/id_gen?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/id_gen?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/id_gen?style=for-the-badge)
+Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers, and incremental or decremental transit integers.
 
-![Cover - ID Generators](https://raw.githubusercontent.com/syrokomskyi/id_gen/master/images/cover.webp)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/id_gen.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/id_gen)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/id_gen?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/id_gen)
-[![Publisher](https://img.shields.io/pub/publisher/id_gen?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[![Pub version](https://img.shields.io/pub/v/id_gen.svg)](https://pub.dev/packages/id_gen)
+[![CI](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/id_gen)](https://pub.dev/packages/id_gen/score)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/id_gen/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/id_gen/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/id_gen?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/id_gen/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/id_gen?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/id_gen/issues)
-[![Pub Score](https://img.shields.io/pub/points/id_gen?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/id_gen/score)
+[pub.dev](https://pub.dev/packages/id_gen) | [API reference](https://pub.dev/documentation/id_gen/latest/) | [Repository](https://github.com/syrokomskyi/id_gen) | [License](https://github.com/syrokomskyi/id_gen/blob/master/LICENSE)
 
-The standardized, easy-to-use, and [well-tested](https://github.com/syrokomskyi/id_gen/tree/master/test) set for generating identifiers: globally unique, readable, time-dependency, transitive, incremental, decremental IDs.
-Feel free to use it in your awesome project.
+## Quick start
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/id_gen/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/id_gen)
+### AI-agent-assisted use
 
-Share some ❤️ and star repo to support the [ID Generators](https://github.com/syrokomskyi/id_gen).
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-_If you write an article about **IdGen** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+**Integrate the package into your project:**
 
-## 🚀 Usage
+> Add the Dart package `id_gen` to this project. Use `package:id_gen/id_gen.dart` and `package:id_gen/id_gen_helpers.dart` and the package's generators instead of handwritten identifier glue. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-### Generate 4 UUIDs
+**Generate human-readable slugs from article titles:**
 
-About UUID and online generator: <https://uuidgenerator.net>
+> Generate URL slugs from Cyrillic article titles in a Dart application with `id_gen`. Transliterate each title with `HumanIdGen` using lowercase options, print the original titles next to their slugs, and make any required project changes.
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add id_gen
+```
+
+Import it:
 
 ```dart
-print([for (var i = 0; i < 4; ++i) genUuid]);
+import 'package:id_gen/id_gen.dart';
+```
+
+Generate a random UUID and a human-readable slug:
+
+```dart
+print(genUuid);
+
+final gen = HumanIdGen(options: HumanIdGenOptions(lowerCase: true));
+print(gen.get('Тема статті чи назва курсу'));
 ```
 
 ```text
-[4c48329b-2c1b-4534-b649-1a462626bcd4, a1afafe2-d57a-46ae-9f27-7e42dc936475,
-283ae055-cf4e-4d6d-b505-e2a7d60806d2, 843832d1-d0f0-48e7-8a61-3aa151c2103b]
+4c48329b-2c1b-4534-b649-1a462626bcd4
+tema-stati-chy-nazva-kursu
 ```
 
-### Generate HumanID from Language
+## Capability map
 
-Supported languages:
+The main library `package:id_gen/id_gen.dart` exports the generator classes and the mixin. Shared-instance convenience getters live in the separate `package:id_gen/id_gen_helpers.dart` library, and test matchers in `package:id_gen/id_gen_tests.dart`.
 
-- Belarusian
-- English
-- Ukrainian
+| Member | Kind | Description |
+| --- | --- | --- |
+| `UuidV4Gen` | class | UUID v4 generator; `next` and `get` return a random UUID string. `UuidGen` is a typedef for it. |
+| `HumanIdGen` | class | Converts text to a Latin slug; `HidGen` is the short typedef. Configured through `HumanIdGenOptions`. |
+| `TimeIdGen` | class | Always-increasing integer IDs derived from system time, in milliseconds or microseconds. |
+| `TransitIdGen` | class | Integer IDs stepping by a fixed delta from a start value, in either direction. |
+| `HasStringIdMix` | mixin | Adds `hid`, `uid`, and a auto-selecting `id` to any class. |
+| `genUuid` | getter | Random UUID from a shared generator. Helpers library. |
+| `genTimeId` | getter | Millisecond time ID from a shared generator. Helpers library. |
+| `genTimeIdMicro` | getter | Microsecond time ID from a shared generator. Helpers library. |
+| `genTransitId` | getter | Incrementing integer from a shared generator. Helpers library. |
+
+## Usage
+
+The examples assume the imports:
 
 ```dart
-const gen = HumanIdGen(options: HumanIdGenOptions(lowerCase: true));
-final hid = gen.get('Тема статті чи назва курсу');
-print(hid);
+import 'package:id_gen/id_gen.dart';
+import 'package:id_gen/id_gen_helpers.dart';
+```
+
+### Random UUIDs
+
+```dart
+print([for (var i = 0; i < 2; ++i) genUuid]);
+```
+
+```text
+[4c48329b-2c1b-4534-b649-1a462626bcd4, a1afafe2-d57a-46ae-9f27-7e42dc936475]
+```
+
+### Human-readable slugs
+
+```dart
+final gen = HumanIdGen(options: HumanIdGenOptions(lowerCase: true));
+print(gen.get('Тема статті чи назва курсу'));
 ```
 
 ```text
 tema-stati-chy-nazva-kursu
 ```
 
-### Generate Transit Integer ID
+The default replacement tables transliterate Belarusian, Russian, and Ukrainian Cyrillic letters to Latin; spaces and underscores become the separator, non-word characters collapse into it, and repeated characters are squeezed. `HumanIdGenOptions` controls the separator, casing, trimming, and custom replacement or removal tables.
+
+### Incremental and decremental integers
 
 ```dart
-print([for (var i = 0; i < 4; ++i) genTransitId]);
+final up = TransitIdGen();
+print([for (var i = 0; i < 4; ++i) up.next]);
+
+final down = TransitIdGen(1050, -50);
+print([for (var i = 0; i < 4; ++i) down.next]);
 ```
 
 ```text
 [1, 2, 3, 4]
+[1000, 950, 900, 850]
 ```
 
-### Generate Time Integer ID
+### Time-based integers
 
 ```dart
-// milliseconds
-print(genTimeId);
-// microseconds
-print(genTimeIdMicro);
+print(genTimeId);       // milliseconds
+print(genTimeIdMicro);  // microseconds
 ```
 
 ```text
@@ -82,9 +126,9 @@ print(genTimeIdMicro);
 1705954581188687
 ```
 
-Note that second ID does not fit into 53 bits (the size of a IEEE double). A JavaScript number is not able to hold this value.
+Each call is guaranteed to return a value greater than the previous one; the generator waits for the clock to tick when needed.
 
-### Add HID and UID to Any Class
+### Add `hid` and `uid` to any class
 
 ```dart
 class Quant with HasStringIdMix {
@@ -103,53 +147,41 @@ print(Quant(hid: 'aerwyna').id);
 aerwyna
 ```
 
-## ✨ What's New
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-Look at [changelog](https://pub.dev/packages/id_gen/changelog).
+## Platform notes and limitations
 
-## 👋 Welcome
+The package is pure Dart and runs wherever the Dart SDK runs.
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/id_gen/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/id_gen/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+Microsecond time IDs exceed 53 bits, so they cannot be represented exactly in a JavaScript number; prefer millisecond IDs when compiling to JavaScript. Time IDs are unique within one process, not across machines or restarts.
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+Transliteration tables cover Belarusian, Russian, and Ukrainian Cyrillic; other scripts need custom replacement tables through `HumanIdGenOptions`.
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+## Verification
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
 
-The package **IdGen** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/id_gen). Feel free to report issues
-or create a pull-request there.
+See [Dart CI](https://github.com/syrokomskyi/id_gen/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/id_gen/tree/master/test).
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/id_gen).
+## Contributing
 
-And here is a curated list of how you can help:
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/id_gen/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/id_gen/issues) for bug reports and feature proposals.
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+## Acknowledgements
 
-## ✅ TODO (perhaps)
+No additional acknowledgements are recorded for this package.
 
-Once you start using the **IdGen**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+## License and attribution
 
-- Feautures for this package into `README`.
-- Example of HID generation in your own language.
-- More predefined languages. [1](https://github.com/bengourley/slugg/blob/master/slugg.js)
-- HID. A desire case convention. [1](https://pub.dev/packages/recase)
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/id_gen/blob/master/LICENSE).
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
-
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
-
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering

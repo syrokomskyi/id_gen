@@ -1,8 +1,7 @@
 name: id_gen
 description: >-
-  A standardized and well-tested set of IDs generators: globally unique, readable,
-  time-dependency, transitive, incremental, decremental IDs.
-repository: https://github.com/signmotion/id_gen
+  Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers, and incremental or decremental transit integers.
+repository: https://github.com/syrokomskyi/id_gen
 topics:
   - generator
   - uid

@@ -22,5 +22,18 @@ void main() {
         generated.add(id);
       }
     });
+
+    test('wall-clock regression remains strictly increasing', () {
+      var now = DateTime.now().toUtc().add(const Duration(days: 1));
+      final gen = TimeIdGen.withClock(clock: () => now);
+
+      final first = gen.next;
+      now = now.subtract(const Duration(minutes: 5));
+      final second = gen.next;
+      final third = gen.next;
+
+      expect(second, greaterThan(first));
+      expect(third, greaterThan(second));
+    });
   });
 }

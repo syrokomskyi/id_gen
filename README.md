@@ -118,7 +118,7 @@ print(gen.get('Тема статті чи назва курсу'));
 tema-stati-chy-nazva-kursu
 ```
 
-The default replacement tables transliterate Belarusian, Russian, and Ukrainian Cyrillic letters to Latin; spaces and underscores become the separator, non-word characters collapse into it, and repeated characters are squeezed. `HumanIdGenOptions` controls the separator, casing, trimming, and custom replacement or removal tables.
+The default replacement tables transliterate Belarusian, Russian, and Ukrainian Cyrillic letters to Latin; spaces and underscores become the separator, non-word characters collapse into it, and repeated characters are squeezed. `HumanIdGenOptions` controls the separator (empty or one character), casing, trimming, and custom replacement or removal tables.
 
 ### Incremental and decremental integers
 
@@ -147,7 +147,7 @@ print(genTimeIdMicro);  // microseconds
 1705954581188687
 ```
 
-Each call is guaranteed to return a value greater than the previous one; the generator waits for the clock to tick when needed.
+Each call is guaranteed to return a value greater than the previous one within the process; the generator remembers the last emitted value even if the wall clock moves backwards.
 
 ### Add `hid` and `uid` to any class
 
@@ -174,7 +174,7 @@ Use the capability map for the complete API surface. Generated API documentation
 
 The package is pure Dart and runs wherever the Dart SDK runs.
 
-Microsecond time IDs exceed 53 bits, so they cannot be represented exactly in a JavaScript number; prefer millisecond IDs when compiling to JavaScript. Time IDs are unique within one process, not across machines or restarts.
+Microsecond time IDs exceed 53 bits, so they cannot be represented exactly in a JavaScript number; prefer millisecond IDs when compiling to JavaScript. Time IDs are monotonic within one process, not across machines, isolates, or restarts.
 
 Transliteration tables cover Belarusian, Russian, and Ukrainian Cyrillic; other scripts need custom replacement tables through `HumanIdGenOptions`.
 

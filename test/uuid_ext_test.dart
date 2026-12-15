@@ -11,6 +11,13 @@ void main() {
       expect(' 44030040-CA6D-43a3-9fda-0d121401f268   ', isUuid);
     });
 
+    test('isNotUuid matcher rejects a valid UUID', () {
+      expect(
+        '44030040-ca6d-43a3-9fda-0d121401f268',
+        isNot(isNotUuid),
+      );
+    });
+
     test('isNotUuid', () {
       // false
       expect('44030040_ca6d_43a3_9fda_0d121401f268', isNotUuid);
@@ -31,6 +38,13 @@ void main() {
       expect('   s-44030040-CA6D-43A3-9FDA-0D121401F268 ', isUuidWithPrefix);
 
       expect('session-44030040-ca6d-43a3-9fda-0d121401f268', isUuidWithPrefix);
+    });
+
+    test('isNotUuidWithPrefix() negates automatic prefix detection', () {
+      const value = 's-44030040-ca6d-43a3-9fda-0d121401f268';
+
+      expect(value.isNotUuidWithPrefix(), isFalse);
+      expect(value, isNot(isNotUuidWithPrefix));
     });
 
     test('isNotUuidWithPrefix()', () {
@@ -75,6 +89,18 @@ void main() {
           isTrue);
       expect('pp-44030040-ca6d-43a3-9fda-0d121401f268'.isNotUuidWithPrefix('p'),
           isTrue);
+    });
+
+    test('prefix validation throws durable argument errors', () {
+      expect(
+        () => 'p-44030040-ca6d-43a3-9fda-0d121401f268'.isUuidWithPrefix('p-'),
+        throwsArgumentError,
+      );
+      expect(
+        () => 'p-44030040-ca6d-43a3-9fda-0d121401f268'
+            .bittenOfAllUuids(4, 4, prefix: 'p-'),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -136,6 +162,15 @@ void main() {
 
       expect('any string'.bittenOfUuid44, 'any string');
       expect('   any string '.bittenOfUuid44, '   any string ');
+    });
+
+    test('bittenOfAllUuids treats regex-special prefixes literally', () {
+      const uuid = '44030040-ca6d-43a3-9fda-0d121401f268';
+
+      expect(
+        'prefix p+-$uuid suffix'.bittenOfAllUuids(4, 4, prefix: 'p+'),
+        'prefix p+-4:f268 suffix',
+      );
     });
 
     test('bittenOfAllUuids44 on String', () {

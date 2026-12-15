@@ -3,6 +3,15 @@
 All notable changes to the project `IdGen` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Made `TimeIdGen` strictly monotonic within a process even when the wall clock moves backwards, without busy-waiting for the next clock tick.
+- Made the `HumanIdGen` separator contract explicit: it must be empty or one character, with durable validation instead of silently malformed output for longer values.
+- Fixed automatic `isNotUuidWithPrefix()` detection and corrected negative UUID matcher type tests so valid UUIDs no longer match negative matchers.
+- Replaced assert-only public configuration validation with durable `ArgumentError`s and treated regex-special UUID prefixes literally.
+- Moved the full `test` runner to development dependencies; the optional matcher entrypoint now depends directly on the smaller `matcher` package.
+- Made the example demonstrate `HasStringIdMix` as documented and added regression coverage for generator edge contracts.
+
 ## 0.7.8
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.

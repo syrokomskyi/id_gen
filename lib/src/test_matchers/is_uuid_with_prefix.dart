@@ -1,4 +1,4 @@
-import 'package:test/expect.dart';
+import 'package:matcher/matcher.dart';
 
 import '../extensions/uuid_ext.dart';
 
@@ -25,7 +25,7 @@ class _IsNotUuidWithPrefix extends Matcher {
 
   @override
   bool matches(Object? item, Map<dynamic, dynamic> matchState) =>
-      item! is String || (item is String && item.isNotUuidWithPrefix());
+      item is! String || item.isNotUuidWithPrefix();
 
   @override
   Description describe(Description description) =>

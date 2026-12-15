@@ -3,6 +3,13 @@
 import 'package:id_gen/id_gen.dart';
 import 'package:id_gen/id_gen_helpers.dart';
 
+class Quant with HasStringIdMix {
+  Quant({String? hid, String? uid}) {
+    this.hid = hid;
+    this.uid = uid;
+  }
+}
+
 void main() {
   print('\ngenerate random UUIDs, helper');
   print([for (var i = 0; i < 4; ++i) genUuid]);
@@ -45,4 +52,8 @@ void main() {
   for (var i = 0; i < 4; ++i) {
     print(genTimeIdMicro);
   }
+
+  print('\nobject IDs with HasStringIdMix');
+  print(Quant().id);
+  print(Quant(hid: 'aerwyna').id);
 }

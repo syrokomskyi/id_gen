@@ -16,6 +16,10 @@ class HumanIdGen extends IdGenBase<String> {
   String get([dynamic source]) {
     var r = source as String;
 
+    if (options.trimSpacesInSource) {
+      r = r.trim();
+    }
+
     final replaces = options.replaces;
     for (final entry in replaces.entries) {
       r = r.replaceAll(entry.key, entry.value);
@@ -34,13 +38,13 @@ class HumanIdGen extends IdGenBase<String> {
       r = r.removedDoubleChars;
     }
 
-    if (options.trimSpacesInSource) {
-      r = r.trim();
-    }
+    if (separator.isNotEmpty) {
+      final separatorPattern = RegExp.escape(separator);
 
-    if (options.trimSeparatorsInSource) {
-      r = r.replaceFirst(RegExp('^\\$separator+'), '');
-      r = r.replaceFirst(RegExp('\\$separator+\$'), '');
+      if (options.trimSeparatorsInSource) {
+        r = r.replaceFirst(RegExp('^(?:$separatorPattern)+'), '');
+        r = r.replaceFirst(RegExp('(?:$separatorPattern)+\$'), '');
+      }
     }
 
     if (options.lowerCase) {
@@ -70,13 +74,21 @@ class HumanIdGenOptions {
     this.trimSeparatorsInSource = true,
     this.lowerCase = false,
     this.upperCase = false,
-  })  : assert(
-            lowerCase && !upperCase ||
-                !lowerCase && upperCase ||
-                !lowerCase && !upperCase,
-            'Should be set one to `true` or both to `false`.'),
-        replaces = replaces ?? defaultReplaces,
-        removes = removes ?? defaultRemoves;
+  })  : replaces = replaces ?? defaultReplaces,
+        removes = removes ?? defaultRemoves {
+    if (separator.length > 1) {
+      throw ArgumentError.value(
+        separator,
+        'separator',
+        'Must be empty or a single character.',
+      );
+    }
+    if (lowerCase && upperCase) {
+      throw ArgumentError(
+        'Should be set one to `true` or both to `false`.',
+      );
+    }
+  }
 
   static const defaultSeparator = '-';
 
@@ -107,6 +119,7 @@ class HumanIdGenOptions {
   /// Case sensitivity.
   static const List<String> defaultRemoves = [...defaultConstRemoves];
 
+  /// Separator for non-word character runs. Must be empty or one character.
   final String separator;
 
   /// These strings will be replaces.
@@ -119,8 +132,7 @@ class HumanIdGenOptions {
   /// Case sensitivity.
   late final List<String> removes;
 
-  /// Will replace a sequence of [defaultReplaces] characters to single
-  /// character.
+  /// Will replace a sequence of repeated characters with a single character.
   /// Do it after processed [replaces] and [removes].
   final bool squeezeRepeated;
 

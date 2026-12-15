@@ -100,4 +100,35 @@ void main() {
       expect(hid, 'tema-stati-chy-nazva-kursu');
     });
   });
+
+  group('separator and repetition contracts', () {
+    test('squeezes repeated letters as documented', () {
+      final gen = HumanIdGen();
+
+      expect(gen.get('hello book'), 'helo-bok');
+      expect(gen.get('mississippi'), 'misisipi');
+    });
+
+    test('treats a regex-special single-character separator literally', () {
+      final gen = HumanIdGen(
+        options: HumanIdGenOptions(separator: '+'),
+      );
+
+      expect(gen.get(' alpha beta '), 'alpha+beta');
+    });
+
+    test('rejects a multi-character separator as an argument error', () {
+      expect(
+        () => HumanIdGenOptions(separator: '--'),
+        throwsArgumentError,
+      );
+    });
+
+    test('rejects mutually exclusive casing options as an argument error', () {
+      expect(
+        () => HumanIdGenOptions(lowerCase: true, upperCase: true),
+        throwsArgumentError,
+      );
+    });
+  });
 }

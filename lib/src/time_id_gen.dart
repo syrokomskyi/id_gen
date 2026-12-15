@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart';
+
 import 'id_gen_base.dart';
 
 /// This generator always incrementing IDs given the current system time.
@@ -6,7 +8,16 @@ import 'id_gen_base.dart';
 /// This ID is independent of the time zone.
 class TimeIdGen extends IdGenBase<int> {
   /// See notes for [TimeIdType].
-  const TimeIdGen([this.type = TimeIdType.milliseconds]);
+  const TimeIdGen([this.type = TimeIdType.milliseconds]) : _clock = null;
+
+  /// Creates a generator with a deterministic clock.
+  ///
+  /// This constructor is intended for tests and deterministic simulations.
+  @visibleForTesting
+  const TimeIdGen.withClock({
+    this.type = TimeIdType.milliseconds,
+    required DateTime Function() clock,
+  }) : _clock = clock;
 
   /// Each call generate a new ID greater than previous.
   @override
@@ -14,21 +25,30 @@ class TimeIdGen extends IdGenBase<int> {
 
   @override
   int get next {
-    int generate() => type == TimeIdType.milliseconds
-        ? DateTime.now().millisecondsSinceEpoch
-        : DateTime.now().microsecondsSinceEpoch;
+    final now = (_clock ?? DateTime.now).call();
+    final generated = type == TimeIdType.milliseconds
+        ? now.millisecondsSinceEpoch
+        : now.microsecondsSinceEpoch;
 
-    /// we need this for guarantee a next ID not equals to previous call [next]
-    final prev = generate();
-    for (;;) {
-      final t = generate();
-      if (t != prev) {
-        return t;
-      }
+    if (type == TimeIdType.milliseconds) {
+      final next =
+          generated > _lastMilliseconds ? generated : _lastMilliseconds + 1;
+      _lastMilliseconds = next;
+      return next;
     }
+
+    final next =
+        generated > _lastMicroseconds ? generated : _lastMicroseconds + 1;
+    _lastMicroseconds = next;
+    return next;
   }
 
   final TimeIdType type;
+
+  final DateTime Function()? _clock;
+
+  static int _lastMilliseconds = 0;
+  static int _lastMicroseconds = 0;
 }
 
 enum TimeIdType {

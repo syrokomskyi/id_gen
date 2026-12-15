@@ -19,8 +19,13 @@ extension UuidStringExt on String {
 
   /// 's-44030040-ca6d-43a3-9fda-0d121401f268'.isUuidWithPrefix('s') == true
   bool isUuidWithPrefix([String? prefix]) {
-    assert(prefix == null || !prefix.contains(uuidPrefixSeparator),
-        'The symbol `$uuidPrefixSeparator` restricted for prefix.');
+    if (prefix != null && prefix.contains(uuidPrefixSeparator)) {
+      throw ArgumentError.value(
+        prefix,
+        'prefix',
+        'The symbol `$uuidPrefixSeparator` restricted for prefix.',
+      );
+    }
 
     final s = trim();
     if (s.isEmpty) {
@@ -53,7 +58,7 @@ extension UuidStringExt on String {
     return body.isUuid;
   }
 
-  bool isNotUuidWithPrefix([String prefix = '']) => !isUuidWithPrefix(prefix);
+  bool isNotUuidWithPrefix([String? prefix]) => !isUuidWithPrefix(prefix);
 
   /// Left 3 first and 2 last symbols. Between them will be [uuidBittenOfReplacer].
   /// TODO Count on prefix.
@@ -84,13 +89,20 @@ extension UuidStringExt on String {
     String prefix = '',
     String? replacer,
   }) {
-    assert(!prefix.contains(uuidPrefixSeparator),
-        'The symbol `$uuidPrefixSeparator` restricted for prefix.');
+    if (prefix.contains(uuidPrefixSeparator)) {
+      throw ArgumentError.value(
+        prefix,
+        'prefix',
+        'The symbol `$uuidPrefixSeparator` restricted for prefix.',
+      );
+    }
 
     var s = this;
 
     final regex = RegExp(
-      prefix.isEmpty ? detector : '$prefix$uuidPrefixSeparator$detector',
+      prefix.isEmpty
+          ? detector
+          : '${RegExp.escape(prefix)}$uuidPrefixSeparator$detector',
       caseSensitive: false,
     );
     final matches = regex.allMatches(this);

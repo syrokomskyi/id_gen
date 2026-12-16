@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.1
+
+### Changed
+
+- Shortened the pubspec description to the PubDev-compatible length without changing the package API or behavior.
+
+### CI/Infra
+
+- Regenerated the Dart CI workflow from the Fresher template; the format gate now scans tracked Dart files instead of generated or ignored build output.
+
 ## 1.1.0
 
 ### Changed

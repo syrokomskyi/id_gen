@@ -1,6 +1,6 @@
 name: id_gen
 description: >-
-  Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers, and incremental or decremental transit integers.
+  Generators for identifiers in Dart: random UUIDs, human-readable slugs transliterated from Cyrillic, monotonic time integers, and incremental or decremental transit integers.
 repository: https://github.com/syrokomskyi/id_gen
 topics:
   - generator
@@ -15,7 +15,7 @@ topics:
 # You can calculate the number version code by this formula:
 #   code = m[A]jor * 100 * 100 + m[I]nor * 100 + [P]atch
 # Otherwise: +AAIIPP
-version: 1.1.0
+version: 1.1.1
 
 environment:
   sdk: ">=3.10.0 <4.0.0"

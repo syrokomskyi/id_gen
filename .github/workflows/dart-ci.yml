@@ -20,7 +20,8 @@ jobs:
         run: dart pub get
 
       - name: Format code
-        run: dart format --output=none --set-exit-if-changed .
+        shell: bash
+        run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
 
       - name: Analyze code
         run: dart analyze

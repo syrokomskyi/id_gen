@@ -35,10 +35,8 @@ const lowercaseMap = <String, String>{
   '\'': '',
 };
 
-final uppercaseMap = lowercaseMap
-    .map((key, value) => MapEntry(key.toUpperCase(), value.toUpperCase()));
+final uppercaseMap = lowercaseMap.map(
+  (key, value) => MapEntry(key.toUpperCase(), value.toUpperCase()),
+);
 
-final map = <String, String>{
-  ...lowercaseMap,
-  ...uppercaseMap,
-};
+final map = <String, String>{...lowercaseMap, ...uppercaseMap};

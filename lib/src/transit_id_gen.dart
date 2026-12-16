@@ -4,7 +4,7 @@ import 'transit_id.dart';
 /// Transit integer ID generator.
 class TransitIdGen extends IdGenBase<int> {
   TransitIdGen([int firstId = 0, int delta = 1])
-      : _transitId = TransitId(firstId, delta);
+    : _transitId = TransitId(firstId, delta);
 
   /// Each call generate a new ID.
   @override

@@ -4,18 +4,10 @@ import 'package:test/test.dart';
 void main() {
   final replaces = <String, String>{
     ...HidGenOptions.defaultReplaces,
-    ...<String, String>{
-      'W': 'V',
-    },
+    ...<String, String>{'W': 'V'},
   };
-  final removes = <String>[
-    ...HidGenOptions.defaultRemoves,
-    'Q',
-  ];
-  final options = HidGenOptions(
-    replaces: replaces,
-    removes: removes,
-  );
+  final removes = <String>[...HidGenOptions.defaultRemoves, 'Q'];
+  final options = HidGenOptions(replaces: replaces, removes: removes);
   final gen = HidGen(options: options);
 
   group('generate ID by string with latin chars', () {
@@ -110,18 +102,13 @@ void main() {
     });
 
     test('treats a regex-special single-character separator literally', () {
-      final gen = HumanIdGen(
-        options: HumanIdGenOptions(separator: '+'),
-      );
+      final gen = HumanIdGen(options: HumanIdGenOptions(separator: '+'));
 
       expect(gen.get(' alpha beta '), 'alpha+beta');
     });
 
     test('rejects a multi-character separator as an argument error', () {
-      expect(
-        () => HumanIdGenOptions(separator: '--'),
-        throwsArgumentError,
-      );
+      expect(() => HumanIdGenOptions(separator: '--'), throwsArgumentError);
     });
 
     test('rejects mutually exclusive casing options as an argument error', () {

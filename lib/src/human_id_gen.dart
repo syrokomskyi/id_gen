@@ -8,7 +8,7 @@ typedef HidGen = HumanIdGen;
 /// Human ID generator.
 class HumanIdGen extends IdGenBase<String> {
   HumanIdGen({HumanIdGenOptions? options})
-      : options = options ?? HumanIdGenOptions();
+    : options = options ?? HumanIdGenOptions();
 
   final HumanIdGenOptions options;
 
@@ -74,8 +74,8 @@ class HumanIdGenOptions {
     this.trimSeparatorsInSource = true,
     this.lowerCase = false,
     this.upperCase = false,
-  })  : replaces = replaces ?? defaultReplaces,
-        removes = removes ?? defaultRemoves {
+  }) : replaces = replaces ?? defaultReplaces,
+       removes = removes ?? defaultRemoves {
     if (separator.length > 1) {
       throw ArgumentError.value(
         separator,
@@ -84,9 +84,7 @@ class HumanIdGenOptions {
       );
     }
     if (lowerCase && upperCase) {
-      throw ArgumentError(
-        'Should be set one to `true` or both to `false`.',
-      );
+      throw ArgumentError('Should be set one to `true` or both to `false`.');
     }
   }
 
@@ -104,17 +102,11 @@ class HumanIdGenOptions {
   /// Case sensitivity.
   static final Map<String, String> defaultReplaces = {
     ...defaultLangReplaces,
-    ...defaultConstReplaces
+    ...defaultConstReplaces,
   };
 
   /// Case sensitivity.
-  static const defaultConstRemoves = <String>[
-    '"',
-    '`',
-    '”',
-    '“',
-    '\'',
-  ];
+  static const defaultConstRemoves = <String>['"', '`', '”', '“', '\''];
 
   /// Case sensitivity.
   static const List<String> defaultRemoves = [...defaultConstRemoves];

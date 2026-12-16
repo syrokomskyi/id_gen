@@ -31,14 +31,16 @@ class TimeIdGen extends IdGenBase<int> {
         : now.microsecondsSinceEpoch;
 
     if (type == TimeIdType.milliseconds) {
-      final next =
-          generated > _lastMilliseconds ? generated : _lastMilliseconds + 1;
+      final next = generated > _lastMilliseconds
+          ? generated
+          : _lastMilliseconds + 1;
       _lastMilliseconds = next;
       return next;
     }
 
-    final next =
-        generated > _lastMicroseconds ? generated : _lastMicroseconds + 1;
+    final next = generated > _lastMicroseconds
+        ? generated
+        : _lastMicroseconds + 1;
     _lastMicroseconds = next;
     return next;
   }

@@ -57,7 +57,8 @@ extension StringExt on String {
       len >= length ? this : replaceRange(len, length, omission);
 
   @Deprecated(
-      'Use [toCapitalised] instead. See https://strings.onepub.dev/style')
+    'Use [toCapitalised] instead. See https://strings.onepub.dev/style',
+  )
   String get toUpperCaseFirtsLetter =>
       isEmpty ? '' : '${this[0].toUpperCase()}${substring(1)}';
 }

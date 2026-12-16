@@ -127,10 +127,10 @@ extension UuidsListExt on List<dynamic> {
 
   /// Same [bittenOf] but for the each string into the list.
   List<dynamic> bittenOf(int begin, int end, [String? replacer]) => map(
-        (v) => v is String && (v.isUuid || v.isUuidWithPrefix())
-            ? v.bittenOf(begin, end, replacer ?? uuidBittenOfReplacer)
-            : v,
-      ).toList();
+    (v) => v is String && (v.isUuid || v.isUuidWithPrefix())
+        ? v.bittenOf(begin, end, replacer ?? uuidBittenOfReplacer)
+        : v,
+  ).toList();
 }
 
 extension UuidsSetExt on Set<dynamic> {
@@ -142,10 +142,10 @@ extension UuidsSetExt on Set<dynamic> {
 
   /// Same [bittenOf] but for the each string into the set.
   Set<dynamic> bittenOf(int begin, int end, [String? replacer]) => map(
-        (v) => v is String && (v.isUuid || v.isUuidWithPrefix())
-            ? v.bittenOf(begin, end, replacer ?? uuidBittenOfReplacer)
-            : v,
-      ).toSet();
+    (v) => v is String && (v.isUuid || v.isUuidWithPrefix())
+        ? v.bittenOf(begin, end, replacer ?? uuidBittenOfReplacer)
+        : v,
+  ).toSet();
 }
 
 extension UuidsMapExt on Map<String, dynamic> {
@@ -161,11 +161,7 @@ extension UuidsMapExt on Map<String, dynamic> {
   Map<String, dynamic> bittenOf(int begin, int end, [String? replacer]) =>
       _bittenOf(begin, end, replacer ?? uuidBittenOfReplacer);
 
-  Map<String, dynamic> _bittenOf(
-    int begin,
-    int end, [
-    String? replacer,
-  ]) =>
+  Map<String, dynamic> _bittenOf(int begin, int end, [String? replacer]) =>
       map((k, v) {
         late final dynamic r;
         if (v is String && (v.isUuid || v.isUuidWithPrefix())) {

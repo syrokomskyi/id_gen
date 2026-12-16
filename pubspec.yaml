@@ -22,7 +22,7 @@ environment:
 
 dependencies:
   matcher: ^0.12.20
-  meta: ">=1.19.0 <3.0.0"
+  meta: "^1.19.0"
   uuid: ^4.7.0
 
 dev_dependencies:

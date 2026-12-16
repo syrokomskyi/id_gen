@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Narrowed runtime dependency constraints to explicit current-version caret ranges: `meta` `^1.19.0`.
+
 ## 1.1.1
 
 ### Changed

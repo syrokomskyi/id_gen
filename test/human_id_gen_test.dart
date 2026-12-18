@@ -93,6 +93,29 @@ void main() {
     });
   });
 
+  group('source contract', () {
+    test('next is unsupported because a human ID requires source text', () {
+      expect(
+        () => HumanIdGen().next,
+        throwsA(
+          isA<UnsupportedError>().having(
+            (error) => error.message,
+            'message',
+            contains('requires source text'),
+          ),
+        ),
+      );
+    });
+
+    test('get rejects a missing source as an argument error', () {
+      expect(() => HumanIdGen().get(), throwsArgumentError);
+    });
+
+    test('get rejects a non-string source as an argument error', () {
+      expect(() => HumanIdGen().get(42), throwsArgumentError);
+    });
+  });
+
   group('separator and repetition contracts', () {
     test('squeezes repeated letters as documented', () {
       final gen = HumanIdGen();

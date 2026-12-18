@@ -79,7 +79,7 @@ The main library `package:id_gen/id_gen.dart` exports the generator classes and 
 | Member | Kind | Description |
 | --- | --- | --- |
 | `UuidV4Gen` | class | UUID v4 generator; `next` and `get` return a random UUID string. `UuidGen` is a typedef for it. |
-| `HumanIdGen` | class | Converts text to a Latin slug; `HidGen` is the short typedef. Configured through `HumanIdGenOptions`. |
+| `HumanIdGen` | class | Converts source text to a Latin slug through `get(source)`; `next` is unsupported because source text is required. `HidGen` is the short typedef. Configured through `HumanIdGenOptions`. |
 | `TimeIdGen` | class | Always-increasing integer IDs derived from system time, in milliseconds or microseconds. |
 | `TransitIdGen` | class | Integer IDs stepping by a fixed delta from a start value, in either direction. |
 | `HasStringIdMix` | mixin | Adds `hid`, `uid`, and a auto-selecting `id` to any class. |
@@ -118,7 +118,7 @@ print(gen.get('Тема статті чи назва курсу'));
 tema-stati-chy-nazva-kursu
 ```
 
-The default replacement tables transliterate Belarusian, Russian, and Ukrainian Cyrillic letters to Latin; spaces and underscores become the separator, non-word characters collapse into it, and repeated characters are squeezed. `HumanIdGenOptions` controls the separator (empty or one character), casing, trimming, and custom replacement or removal tables.
+The default replacement tables transliterate Belarusian, Russian, and Ukrainian Cyrillic letters to Latin; spaces and underscores become the separator, non-word characters collapse into it, and repeated characters are squeezed. `HumanIdGenOptions` controls the separator (empty or one character), casing, trimming, and custom replacement or removal tables. `HumanIdGen.next` is unsupported: a human-readable identifier is derived from source text, so call `get(source)` explicitly. Missing or non-string source values are rejected with `ArgumentError`.
 
 ### Incremental and decremental integers
 
@@ -176,7 +176,7 @@ The package is pure Dart and runs wherever the Dart SDK runs.
 
 Microsecond time IDs exceed 53 bits, so they cannot be represented exactly in a JavaScript number; prefer millisecond IDs when compiling to JavaScript. Time IDs are monotonic within one process, not across machines, isolates, or restarts.
 
-Transliteration tables cover Belarusian, Russian, and Ukrainian Cyrillic; other scripts need custom replacement tables through `HumanIdGenOptions`.
+Transliteration tables cover Belarusian, Russian, and Ukrainian Cyrillic; other scripts need custom replacement tables through `HumanIdGenOptions`. `HumanIdGen` is a transformation rather than a source-less generator: it does not invent text, so `next` throws `UnsupportedError` and `get` requires a string source.
 
 ## Verification
 

@@ -14,7 +14,14 @@ class HumanIdGen extends IdGenBase<String> {
 
   @override
   String get([dynamic source]) {
-    var r = source as String;
+    if (source is! String) {
+      throw ArgumentError.value(
+        source,
+        'source',
+        'HumanIdGen requires source text.',
+      );
+    }
+    var r = source;
 
     if (options.trimSpacesInSource) {
       r = r.trim();
@@ -56,8 +63,12 @@ class HumanIdGen extends IdGenBase<String> {
     return r;
   }
 
+  /// Always unsupported because a human-readable ID is derived from source
+  /// text. Call [get] with the text to convert.
   @override
-  String get next => throw UnimplementedError();
+  String get next => throw UnsupportedError(
+    'HumanIdGen requires source text; call get(source) instead.',
+  );
 }
 
 /// Short name for [HumanIdGenOptions].

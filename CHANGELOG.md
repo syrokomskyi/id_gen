@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
+## Unreleased
+
+### Changed
+
+- Made the `HumanIdGen` source contract explicit: missing or non-string `get` sources now throw `ArgumentError`, and source-less `next` now throws a descriptive `UnsupportedError` instead of `UnimplementedError`.
+
 ## 1.1.2
 
 ### Changed
